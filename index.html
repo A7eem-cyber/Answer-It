@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sawal e Masali</title>
+    <style>
+        :root {
+            --sea-green: #20b2aa;
+            --corp-blue: #1b4f72;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: #f0f4f7;
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        h1 {
+            color: var(--corp-blue);
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            padding: 0 20px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        button {
+            padding: 15px 50px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        #yesBtn {
+            background: var(--sea-green);
+            color: white;
+        }
+
+        #noBtn {
+            background: #f02849;
+            color: white;
+            position: absolute; /* Movement ke liye lazmi hai */
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Kya tum masali ho?</h1>
+
+    <div class="btn-group">
+        <button id="yesBtn" onclick="alert('Hahaha! Mujhe pata tha! 😂')">Haan</button>
+        <button id="noBtn">Nahi</button>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+
+        function moveButton() {
+            // Screen size ke mutabiq random jagah dhundna
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        }
+
+        // Mouse le jane par ya click karne par bhagega
+        noBtn.addEventListener('mouseenter', moveButton);
+        noBtn.addEventListener('touchstart', moveButton);
+        noBtn.addEventListener('click', moveButton);
+    </script>
+
+</body>
+</html>
